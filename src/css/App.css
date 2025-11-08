@@ -1,0 +1,421 @@
+/* ---------- Reset & Base ---------- */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+body, html { height: 100%; font-family: Arial, sans-serif; }
+
+/* ---------- Core layout ---------- */
+.AllCompo {
+  display: flex;
+  width: 100%;
+  min-height: 100vh;
+  background-color: #000;
+  color: #fff;
+}
+
+/* ---------- Sidebar ---------- */
+.nav-movie {
+  width: 95px;
+  background-color: #111;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding-top: 110px;
+  position: sticky; /* sticky Netflix-style */
+  top: 0;
+  height: 100vh;
+  z-index: 10;
+  flex-shrink: 0;
+}
+
+/* Sidebar icons */
+.Icons-bar {
+  display: flex;
+  flex-direction: column;
+  gap: 30px;
+  align-items: center;
+}
+
+.Icons-bar i {
+  font-size: 24px;
+  color: white;
+  cursor: pointer;
+  transition: transform 0.2s, color 0.2s;
+}
+.Icons-bar i:hover {
+  color: #e50914;
+  transform: scale(1.2);
+}
+
+/* ---------- Hamburger for Mobile ---------- */
+.hamburger {
+  display: none;
+  position: fixed;
+  top: 16px;
+  left: 16px;
+  z-index: 9999;
+  width: 46px;
+  height: 46px;
+  border-radius: 8px;
+  background: rgba(0,0,0,0.6);
+  border: 1px solid rgba(255,255,255,0.08);
+  color: #fff;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  font-size: 20px;
+}
+
+/* ---------- Mobile overlay ---------- */
+.mobile-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 10000;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  background: rgba(0,0,0,0.95);
+  backdrop-filter: blur(6px);
+  transition: opacity 0.22s ease, transform 0.22s ease;
+  opacity: 0;
+  transform: scale(1.02);
+}
+.mobile-overlay.open {
+  display: flex;
+  opacity: 1;
+  transform: scale(1);
+}
+.mobile-overlay .overlay-content {
+  text-align: center;
+  width: 90%;
+  max-width: 420px;
+}
+.mobile-overlay .overlay-icons {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 26px;
+  margin: 20px 0 36px;
+}
+.mobile-overlay .overlay-icons a {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  gap: 8px;
+  text-decoration: none;
+  color: #fff;
+  opacity: 0.95;
+}
+.mobile-overlay .overlay-icons i {
+  font-size: 28px;
+}
+.overlay-close {
+  position: absolute;
+  top: 18px;
+  right: 18px;
+  font-size: 20px;
+  color: #fff;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+}
+
+/* ---------- Banner ---------- */
+.Banner {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  padding: 18px;
+}
+.BannerFles {
+  width: 100%;
+  max-width: 1250px;
+  position: relative;
+}
+.Heist img {
+  width: 100%;
+  max-height: 380px;
+  object-fit: cover;
+  filter: blur(1px);
+  opacity: 0.85;
+  border-radius: 10px;
+}
+
+/* Banner content overlay */
+.Rating {
+  position: absolute;
+  bottom: 30px;
+  left: 30px;
+}
+.Content-class {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  color: white;
+}
+.btns1 {
+  display: flex;
+  gap: 12px;
+}
+
+/* ---------- Collection ---------- */
+.Collection {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 10px;
+  padding: 10px;
+  width: 100%;
+}
+.collection-images img {
+  width: 100%;
+  height: auto;
+  object-fit: cover;
+  border-radius: 6px;
+}
+
+/* ---------- 5 breakpoints ---------- */
+/* 4K Desktop */
+@media (min-width: 1920px) {
+  .Collection { grid-template-columns: repeat(6, 1fr); }
+  .nav-movie { width: 110px; padding-top: 140px; }
+  .Heist img { max-height: 520px; }
+}
+
+/* Desktop/Laptop */
+@media (min-width: 1280px) and (max-width: 1919px) {
+  .Collection { grid-template-columns: repeat(5, 1fr); }
+  .Heist img { max-height: 420px; }
+}
+
+/* Tablet */
+@media (min-width: 768px) and (max-width: 1279px) {
+  .Collection { grid-template-columns: repeat(4, 1fr); }
+  .Heist img { max-height: 360px; }
+}
+
+/* Large Mobile */
+@media (min-width: 481px) and (max-width: 767px) {
+  .nav-movie { display: none; }
+  .hamburger { display: flex; }
+  .Collection { grid-template-columns: repeat(3, 1fr); }
+  .Heist img { max-height: 300px; }
+}
+
+/* Small Mobile */
+@media (max-width: 480px) {
+  .nav-movie { display: none; }
+  .hamburger { display: flex; }
+  .Collection { grid-template-columns: repeat(2, 1fr); gap: 8px; }
+  .Heist img { max-height: 260px; }
+  .Rating { bottom: 20px; left: 16px; }
+}
+/* ---------- Banner Buttons Responsive ---------- */
+.btns1 {
+    display: flex;
+    gap: 12px;
+    margin-top: 16px;
+    flex-wrap: wrap;
+}
+
+/* Default button styling (desktop) */
+.btns1 button {
+    border: none;
+    border-radius: 25px;
+    padding: 9px 39px;
+    font-size: 20px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: transform 0.2s, background-color 0.2s;
+}
+
+/* Play button */
+.btns1 .linkTesst {
+    background-color: #e50914;
+    color: #fff;
+}
+
+/* Watch Later button */
+.btns1 .linkTesst2 {
+    background-color: #fff;
+    color: #000;
+}
+
+/* Hover effect */
+.btns1 button:hover {
+    transform: scale(1.05);
+}
+
+/* ---------- 5 Breakpoints ---------- */
+
+/* 4K Desktop */
+@media (min-width: 1920px) {
+    .btns1 button {
+        padding: 14px 45px;
+        font-size: 22px;
+    }
+}
+
+/* Desktop/Laptop */
+@media (min-width: 1280px) and (max-width: 1919px) {
+    .btns1 button {
+        padding: 12px 42px;
+        font-size: 20px;
+    }
+}
+
+/* Tablet */
+@media (min-width: 768px) and (max-width: 1279px) {
+    .btns1 button {
+        padding: 10px 35px;
+        font-size: 18px;
+    }
+}
+
+/* Large Mobile */
+@media (min-width: 481px) and (max-width: 767px) {
+    .btns1 button {
+        padding: 8px 24px;
+        font-size: 16px;
+    }
+}
+
+/* Small Mobile */
+@media (max-width: 480px) {
+    .btns1 {
+        justify-content: center;
+        flex-direction: column;
+        gap: 8px;
+        margin-top: 12px;
+    }
+    .btns1 button {
+        padding: 7px 18px;
+        font-size: 14px;
+        width: 100%;
+        max-width: 180px;
+        align-self: center;
+    }
+}
+.BannerFles {
+    position: relative; /* Required for overlay positioning */
+    width: 100%;
+    max-width: 1250px;
+}
+
+.Heist img {
+    width: 100%;
+    border-radius: 10px;
+    filter: blur(1px);
+    opacity: 0.8;
+    object-fit: cover;
+}
+
+/* Overlay container */
+.BannerContent {
+    position: absolute;
+    bottom: 30px;
+    left: 30px;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+/* Rating + Streams container */
+.RatingStreams {
+    display: flex;
+    flex-direction: row;
+    gap: 20px;
+    align-items: center;
+}
+
+/* IMDB box */
+.RatingStreams .IMDB {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+.RatingStreams .IMDB span:first-child {
+    background-color: yellow;
+    color: black;
+    padding: 2px 6px;
+    border-radius: 4px;
+    font-weight: bold;
+    font-size: 14px;
+}
+.RatingStreams .IMDB span:last-child {
+    color: white;
+    font-size: 16px;
+    font-weight: bold;
+}
+
+/* Streams */
+.RatingStreams .Streams span:first-child {
+    color: red;
+    font-weight: bold;
+    margin-right: 4px;
+}
+.RatingStreams .Streams span:last-child {
+    color: white;
+}
+
+/* Buttons container */
+.btns1 {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+
+/* Buttons */
+.btns1 button {
+    border: none;
+    border-radius: 25px;
+    padding: 9px 30px;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: transform 0.2s;
+}
+.btns1 .linkTesst { background-color: #e50914; color: #fff; }
+.btns1 .linkTesst2 { background-color: #fff; color: #000; }
+
+/* Hover effect */
+.btns1 button:hover { transform: scale(1.05); }
+
+/* --------- Responsive breakpoints --------- */
+
+/* Tablet/Desktop */
+@media (min-width: 768px) {
+    .BannerContent { bottom: 40px; left: 40px; gap: 18px; }
+    .RatingStreams .IMDB span:first-child { font-size: 16px; padding: 3px 8px; }
+    .RatingStreams .IMDB span:last-child { font-size: 18px; }
+    .RatingStreams .Streams span:first-child { font-size: 16px; }
+    .RatingStreams .Streams span:last-child { font-size: 16px; }
+    .btns1 button { font-size: 18px; padding: 10px 35px; }
+}
+
+/* Large Mobile */
+@media (min-width: 481px) and (max-width: 767px) {
+    .BannerContent { bottom: 25px; left: 20px; gap: 12px; }
+    .RatingStreams { flex-direction: column; align-items: flex-start; gap: 8px; }
+    .RatingStreams .IMDB span:first-child { font-size: 14px; padding: 2px 5px; }
+    .RatingStreams .IMDB span:last-child { font-size: 15px; }
+    .RatingStreams .Streams span:first-child { font-size: 14px; }
+    .RatingStreams .Streams span:last-child { font-size: 14px; }
+    .btns1 { flex-direction: column; gap: 8px; }
+    .btns1 button { font-size: 14px; padding: 8px 25px; width: 140px; }
+}
+
+/* Small Mobile */
+@media (max-width: 480px) {
+    .BannerContent { bottom: 20px; left: 16px; gap: 10px; }
+    .RatingStreams { flex-direction: column; align-items: flex-start; gap: 6px; }
+    .RatingStreams .IMDB span:first-child { font-size: 12px; padding: 1px 4px; }
+    .RatingStreams .IMDB span:last-child { font-size: 13px; }
+    .RatingStreams .Streams span:first-child { font-size: 12px; }
+    .RatingStreams .Streams span:last-child { font-size: 12px; }
+    .btns1 { flex-direction: column; gap: 6px; }
+    .btns1 button { font-size: 12px; padding: 6px 20px; width: 120px; }
+}
